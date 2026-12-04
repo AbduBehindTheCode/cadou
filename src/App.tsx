@@ -40,6 +40,23 @@ const DELIVERY_META: Record<
   },
 };
 
+const PRODUCT_ORDER = new Map<string, number>([
+  [
+    'https://www.vertbaudet.at/fu-sack-fur-kinderwagen-babyschale-wetterfest-nachtblau.htm?ProductId=703210193&FiltreCouleur=6399',
+    0,
+  ],
+  [
+    'https://de.momcozy.com/products/ergonomic-cozy-and-lightweight-baby-carrier?variant=49682118639856',
+    1,
+  ],
+  ['https://de.momcozy.com/products/momcozy-electric-baby-nail-file', 2],
+  ['https://www.babymarkt.com/at/p/chicco-3-tlg-mahlzeiten-set-silikon-rosa-8450544/', 3],
+  [
+    'https://www.chicco.de/produkte/schwangerschaft-und-geburt/geburt/mobiles/next2dreams-mobile-nachtlicht-musik-baby-8058664089789-00007627100000.html',
+    4,
+  ],
+]);
+
 const DADDY_BIRTHDAY_GIFTS = [
   {
     image: '/dad-phone.jpg',
@@ -104,11 +121,17 @@ async function loadProducts(): Promise<Product[]> {
       'Nous verrons ensemble la meilleure façon de nous procurer cet article.',
   };
 
-  return (data ?? []).map((product) => ({
-    ...(product as Product),
-    delivery_note:
-      (product as Product).delivery_note || deliveryNotes[(product as Product).delivery_type],
-  }));
+  return (data ?? [])
+    .map((product) => ({
+      ...(product as Product),
+      delivery_note:
+        (product as Product).delivery_note || deliveryNotes[(product as Product).delivery_type],
+    }))
+    .sort(
+      (a, b) =>
+        (PRODUCT_ORDER.get(a.product_url) ?? PRODUCT_ORDER.size) -
+        (PRODUCT_ORDER.get(b.product_url) ?? PRODUCT_ORDER.size),
+    );
 }
 
 function App() {

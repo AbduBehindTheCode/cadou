@@ -19,19 +19,19 @@ export type Product = {
 
 export const sampleProducts: Product[] = [
   {
-    id: 'momcozy-nail-file',
-    name: 'Lime à ongles électrique',
-    image_url: '/momcozy-nail-file.jpg',
-    product_url: 'https://de.momcozy.com/products/momcozy-electric-baby-nail-file',
+    id: 'vertbaudet-footmuff',
+    name: 'Chancelière imperméable',
+    image_url: '/vertbaudet-footmuff.jpg',
+    product_url: 'https://www.vertbaudet.at/fu-sack-fur-kinderwagen-babyschale-wetterfest-nachtblau.htm?ProductId=703210193&FiltreCouleur=6399',
     description:
-      'Une lime à ongles électrique pour bébé, conçue pour un limage doux et silencieux.',
-    short_note: 'Petit article pratique pour le voyage.',
+      'Un nid d’ange coupe-vent et imperméable pour la poussette et la coque, en bleu nuit.',
+    short_note: 'Un article facile à livrer à Vienne.',
     status: 'available',
     reserved_by: null,
     reserved_at: null,
     delivery_type: 'europe_only',
     delivery_note:
-      'Petit article facile à transporter dans nos bagages.',
+      'Cet article est plus facile à trouver ou à acheter en Europe.',
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   },
@@ -53,19 +53,19 @@ export const sampleProducts: Product[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: 'vertbaudet-footmuff',
-    name: 'Chancelière imperméable',
-    image_url: '/vertbaudet-footmuff.jpg',
-    product_url: 'https://www.vertbaudet.at/fu-sack-fur-kinderwagen-babyschale-wetterfest-nachtblau.htm?ProductId=703210193&FiltreCouleur=6399',
+    id: 'momcozy-nail-file',
+    name: 'Lime à ongles électrique',
+    image_url: '/momcozy-nail-file.jpg',
+    product_url: 'https://de.momcozy.com/products/momcozy-electric-baby-nail-file',
     description:
-      'Un nid d’ange coupe-vent et imperméable pour la poussette et la coque, en bleu nuit.',
-    short_note: 'Un article facile à livrer à Vienne.',
+      'Une lime à ongles électrique pour bébé, conçue pour un limage doux et silencieux.',
+    short_note: 'Petit article pratique pour le voyage.',
     status: 'available',
     reserved_by: null,
     reserved_at: null,
     delivery_type: 'europe_only',
     delivery_note:
-      'Cet article est plus facile à trouver ou à acheter en Europe.',
+      'Petit article facile à transporter dans nos bagages.',
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   },
