@@ -40,6 +40,30 @@ const DELIVERY_META: Record<
   },
 };
 
+const DADDY_BIRTHDAY_GIFTS = [
+  {
+    image: '/dad-phone.jpg',
+    category: 'Une belle surprise',
+    name: 'Samsung Galaxy S26 Ultra',
+    note: '512 Go · Noir',
+    url: 'https://www.mediamarkt.at/de/product/_samsung-galaxy-s26-ultra-512-gb-black-dual-sim-2066029.html',
+  },
+  {
+    image: '/dad-flight.jpg',
+    category: 'Un voyage à rêver',
+    name: 'Vol Vienne – New York',
+    note: 'Une escapade inoubliable',
+    url: 'https://www.austrian.com/lhg/at/en/o-d/cy-cy/vienna-new-york',
+  },
+  {
+    image: '/dad-bike.jpg',
+    category: 'Pour prendre la route',
+    name: 'Vélo électrique KTM Macina Tour CX 510',
+    note: 'Vélo de trekking électrique',
+    url: 'https://rebike.at/products/ktm-macina-tour-cx-510-trekking-e-bike-309894',
+  },
+];
+
 function getProductImageUrl(imageUrl: string): string {
   if (/^(https?:)?\/\//i.test(imageUrl) || imageUrl.startsWith('data:')) {
     return imageUrl;
@@ -69,7 +93,22 @@ async function loadProducts(): Promise<Product[]> {
     return [];
   }
 
-  return (data ?? []) as Product[];
+  const deliveryNotes: Record<Product['delivery_type'], string> = {
+    small_travel_item:
+      'Petit article facile à transporter dans nos bagages.',
+    large_home_delivery:
+      'Article encombrant, plus simple à livrer directement chez nous à Vienne.',
+    europe_only:
+      'Cet article est plus facile à trouver ou à acheter en Europe.',
+    general:
+      'Nous verrons ensemble la meilleure façon de nous procurer cet article.',
+  };
+
+  return (data ?? []).map((product) => ({
+    ...(product as Product),
+    delivery_note:
+      (product as Product).delivery_note || deliveryNotes[(product as Product).delivery_type],
+  }));
 }
 
 function App() {
@@ -215,14 +254,15 @@ function App() {
           </div>
         </main>
       ) : (
-        <main className="product-list">
-          {products.length === 0 ? (
-            <div className="empty-state">
-              <div className="empty-icon">♡</div>
-              <h2>Notre liste se prépare</h2>
-              <p>Nous ajoutons les premiers petits trésors pour 7alazouna.</p>
-            </div>
-          ) : null}
+        <>
+          <main className="product-list">
+            {products.length === 0 ? (
+              <div className="empty-state">
+                <div className="empty-icon">♡</div>
+                <h2>Notre liste se prépare</h2>
+                <p>Nous ajoutons les premiers petits trésors pour 7alazouna.</p>
+              </div>
+            ) : null}
 
           {products.map((product) => {
             const meta = DELIVERY_META[product.delivery_type];
@@ -307,8 +347,42 @@ function App() {
               </div>
             </article>
             );
-          })}
-        </main>
+            })}
+          </main>
+
+          <section className="birthday-section" aria-labelledby="birthday-title">
+            <div className="birthday-heading">
+              <span className="birthday-eyebrow">Une occasion spéciale</span>
+              <h2 id="birthday-title">Anniversaire de papa</h2>
+              <p>8 février</p>
+            </div>
+            <div className="birthday-gifts">
+              {DADDY_BIRTHDAY_GIFTS.map((gift) => (
+                <article className="birthday-gift" key={gift.name}>
+                  <img
+                    className="birthday-gift-image"
+                    src={getProductImageUrl(gift.image)}
+                    alt={gift.name}
+                  />
+                  <div className="birthday-gift-copy">
+                    <span className="birthday-gift-category">{gift.category}</span>
+                    <h3>{gift.name}</h3>
+                    <p>{gift.note}</p>
+                  </div>
+                  <a
+                    className="birthday-gift-link"
+                    href={gift.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Voir ${gift.name} dans la boutique`}
+                  >
+                    Voir <span aria-hidden="true">↗</span>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </section>
+        </>
       )}
 
       {selectedProduct ? (
