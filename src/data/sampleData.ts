@@ -42,7 +42,7 @@ export const sampleProducts: Product[] = [
     product_url: 'https://de.momcozy.com/products/ergonomic-cozy-and-lightweight-baby-carrier?variant=49682118639856',
     description:
       'Un porte-bébé ergonomique, confortable et léger pour garder bébé près de soi.',
-    short_note: 'Noir · coton',
+    short_note: 'Pratique et confortable au quotidien.',
     status: 'available',
     reserved_by: null,
     reserved_at: null,
