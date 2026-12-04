@@ -20,7 +20,7 @@ export type Product = {
 export const sampleProducts: Product[] = [
   {
     id: 'momcozy-nail-file',
-    name: 'Lime à ongles électrique Momcozy',
+    name: 'Lime à ongles électrique',
     image_url: '/momcozy-nail-file.jpg',
     product_url: 'https://de.momcozy.com/products/momcozy-electric-baby-nail-file',
     description:
@@ -29,7 +29,7 @@ export const sampleProducts: Product[] = [
     status: 'available',
     reserved_by: null,
     reserved_at: null,
-    delivery_type: 'small_travel_item',
+    delivery_type: 'europe_only',
     delivery_note:
       'Petit article facile à transporter dans nos bagages.',
     created_at: new Date().toISOString(),
@@ -37,7 +37,7 @@ export const sampleProducts: Product[] = [
   },
   {
     id: 'momcozy-baby-carrier',
-    name: 'Porte-bébé Momcozy PureHug',
+    name: 'Porte-bébé ergonomique',
     image_url: '/momcozy-baby-carrier.jpg',
     product_url: 'https://de.momcozy.com/products/ergonomic-cozy-and-lightweight-baby-carrier?variant=49682118639856',
     description:
@@ -54,7 +54,7 @@ export const sampleProducts: Product[] = [
   },
   {
     id: 'vertbaudet-footmuff',
-    name: 'Chancelière Vertbaudet bleu nuit',
+    name: 'Chancelière imperméable',
     image_url: '/vertbaudet-footmuff.jpg',
     product_url: 'https://www.vertbaudet.at/fu-sack-fur-kinderwagen-babyschale-wetterfest-nachtblau.htm?ProductId=703210193&FiltreCouleur=6399',
     description:
@@ -71,7 +71,7 @@ export const sampleProducts: Product[] = [
   },
   {
     id: 'chicco-meal-set',
-    name: 'Chicco set repas en silicone, 3 pièces',
+    name: 'Set repas en silicone, 3 pièces',
     image_url: '/chicco-meal-set.jpg',
     product_url: 'https://www.babymarkt.com/at/p/chicco-3-tlg-mahlzeiten-set-silikon-rosa-8450544/',
     description:
@@ -80,9 +80,27 @@ export const sampleProducts: Product[] = [
     status: 'available',
     reserved_by: null,
     reserved_at: null,
-    delivery_type: 'small_travel_item',
+    delivery_type: 'europe_only',
     delivery_note:
       'Petit article facile à transporter dans nos bagages.',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: 'chicco-mobile',
+    name: 'Mobile musical avec veilleuse',
+    image_url: '/chicco-mobile.jpg',
+    product_url:
+      'https://www.chicco.de/produkte/schwangerschaft-und-geburt/geburt/mobiles/next2dreams-mobile-nachtlicht-musik-baby-8058664089789-00007627100000.html',
+    description:
+      'Un mobile pour bébé avec veilleuse et musique douce.',
+    short_note: 'Lumière douce et mélodies apaisantes.',
+    status: 'available',
+    reserved_by: null,
+    reserved_at: null,
+    delivery_type: 'europe_only',
+    delivery_note:
+      'Cet article est plus facile à trouver ou à acheter en Europe.',
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   },
